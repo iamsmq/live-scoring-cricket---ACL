@@ -822,7 +822,7 @@ function renderFixtures(){
     const grpTag=(f.group&&f.group!=='QF')?`Grp ${f.group} · `:'';
     const head=`${fixtureLabel(f)} · ${grpTag}${ta.name} vs ${tb.name}`;
     const sub=[f.day,f.date,f.time,f.venue].filter(Boolean).join(' · ')||'—';
-    const extra=[f.ump?`Umpires: ${f.ump}`:'',f.sup?`Supervisor: ${f.sup}`:''].filter(Boolean).join(' · ');
+    const extra=[f.ump?`Duty team: ${f.ump}`:'',f.sup?`Supervisor: ${f.sup}`:''].filter(Boolean).join(' · ');
     const d=document.createElement('div');d.className='list-item';
     d.innerHTML=`<div class="grow"><b>${head}</b><br><small>${sub}</small>${extra?`<br><small class="muted">${extra}</small>`:''}</div><button class="btn sm ghost danger">✕</button>`;
     d.querySelector('.danger').onclick=()=>{db.fixtures=db.fixtures.filter(x=>x.id!==f.id);saveDB();renderFixtures();renderNewMatch();};
@@ -1878,7 +1878,7 @@ function renderRosterEditor(){
       <h2 style="margin-bottom:10px">${r.players.length?'Edit roster':'New roster'}</h2>
       <div class="row"><label class="fld grow"><span>Team (side being registered)</span>
         <select id="rTeam"><option value="">Select team</option>${db.teams.map(t=>`<option value="${esc2(t.name)}"${(!r.customTeam&&r.team===t.name)?' selected':''}>${esc2(t.name)}</option>`).join('')}<option value="__new__"${r.customTeam?' selected':''}>➕ New team (from scratch)</option></select></label>
-      <label class="fld grow"><span>Tournament</span><input id="rTourn" value="${esc2(r.tournament)}" placeholder="e.g. 2nd Afzal Ghani Tournament"></label></div>
+      <label class="fld grow"><span>Tournament</span><input id="rTourn" value="${esc2(r.tournament)}" placeholder="e.g. Premier T20 Cup 2026"></label></div>
       ${r.customTeam?`<label class="fld"><span>New team name</span><input id="rNewTeam" value="${esc2(r.team)}" placeholder="Enter the new team's name" autocapitalize="words"></label>`:''}
       <div class="row"><label class="fld grow"><span>Captain</span><select id="rCap">${nameOpts(r.captain)}</select></label>
       <label class="fld grow"><span>Wicket keeper</span><select id="rWk">${nameOpts(r.wk)}</select></label></div>
@@ -2057,7 +2057,9 @@ async function shareRosterWhatsApp(){
 
 /* ================= SEED: ACL 14 squads ================= */
 const SEED_TEAMS=[
-["Sialkot Stallions CC",["Abdul Mannan G. Qadir","Abdul Wali Zahir Shah","Afaq Banaras","Ahmar Zulfiqar","Ali Hassan","Asif Ali","Awais Ali","Basharat Ali Ghulam Qadir","Ghulam Meeran","Ikhlaq Ahmad Shafi","Md Ashraf","Mudassar Ali","Muhammad Imtiaz","Muhammad Rizwan","Muhammad Arslan Maqsood Ahmed","Noor Ullah","Saqib Ali Liaqat Ali","Shereen Zada","Zafar Ali","Zahoor Hussain"]],
+["Khamis Falcon",[]],
+["Star Khamis",[]],
+["Stallion Stars",["Abdul Mannan G. Qadir","Abdul Wali Zahir Shah","Afaq Banaras","Ahmar Zulfiqar","Ali Hassan","Asif Ali","Awais Ali","Basharat Ali Ghulam Qadir","Ghulam Meeran","Ikhlaq Ahmad Shafi","Md Ashraf","Mudassar Ali","Muhammad Imtiaz","Muhammad Rizwan","Muhammad Arslan Maqsood Ahmed","Noor Ullah","Saqib Ali Liaqat Ali","Shereen Zada","Zafar Ali","Zahoor Hussain"]],
 ["Islamabad United CC",["Ahmad Khan Muhammad Khan","Ahtsham Akram","Ali Sher Haider","Anjum Shahzad","Ateeq Mahdi","Awais Ahmad","Ghulfam Zahoor","Luqman Muneer","M Haris","Mubashir Khan","Muhammad Anis","Muhammad Khawer","Qaisar Khan Muhammad Rahim Khan","Rashid Mahmood","Saad Sajjad","Tahir Mahmood","Taj Wali Khan","Waqas Hussain","Zil Khan","Zubair Ali"]],
 ["Friends CC",["Abdul rehman Siddiqui","Ali amjad Amjad idrees","Ali Raza Ehsan Ullah Khan","Awais Khan Alif Shah","Azam Khan","Furqan Ali","GOHAR ZOHAIB MUHAMMAD SIDDIQUE","Haider Ali","Iftikhar Friends","Imrad Khan Khanzada","Mehmood Safdar","MUHAMMAD ARFAN","Muhammad Irfan Ehsanullah Khan","Muhammad Shahzad Muhammad Razzaq","Rafaqat Ali Abdul Aziz","RaNa ADEEL NAZIR AHMED","Sajid Saeed Khan","Usama Habib Muhammad Habib"]],
 ["Youngstar",["Abdur Rehman","Asif Abrar","Asim Mubeen","Atif Shehzad","Faiz Ul Haq","Habib Ur Rahman","Irfan Ikram","Irfan Ul Haq","Javed Ahmed","Khuram Shahzad Bhatti","M Saif","M Adil Ashrif","M Asim Arshad","M Umer Cheema","Muhammad Naeem","Qamar Ali Riasat Ali","Saif Ul Islam Butt","Shezan Sikandar","Waqar Azeem","Zaib Ali"]],
@@ -2066,7 +2068,7 @@ const SEED_TEAMS=[
 ["Aseer Kings",["Abdul Hafeez","Adnan Ayub","Amir Ali Riasat Ali","Arslan Afzal Muhammad Afzal","Bilawal Hussain Khadim Hussain","Hamza Ali","Khalid Hussain Shah Zaman","Khawaja Haroon Rasheed k Rasheed","M Aqil Gul Khan","Malik Haris","Moazzam Saleem","Muhammad Affnan","Muhammad Suleman","Muhammad Junaid Khan Naseem Gul","MUHAMMAD Usman MUHAMMAD Bashir","Qamar Zaman","Shahab Khan","Tahir Rasheed","TAIYYAB MAHAMMAD","Tanveer Shah"]],
 ["Hawks Cricket Club",["Ahsan Irfan","Ali Dastgeer","Ameer Hamza Ishtiaq Ahmad","Arslan Iftikhar","ARSLAN AHMAD MUHAMMAD AFZAL","Basit Ali","Hmmad Umar Umar Zada","Iftikhar Ullah","Imran AHMED NISAR Ahmad","Inzamam Ul Haq","Javed Sohrab","Khalid Zwaak Khan","Muhammad Arsalan","Qaisar Abbas Muhammad Hanif","Shakir Altaf","Tariq Hussain","Umair Altaf","Umair AHMED ABDUR RASHEED","Yasir Bilal Muhammad Anwar","Zia Ur Rahman"]],
 ["United Cricket Club",["Abdul Rehman Muhammad Bashir","Ahsan Zahoor","Ajay Mandal","Basit Majeed Pampori","Faheem Ul Hassan Qadri","Farhan Muhammad","Ghaffar Ali","Ismail Muhammad","Izhar Uddin Sarwar","Khalid United","Md. Dilshad Iqbal","Muahmmad Raiyan","Mubarak Ali","Muhammad Autif","Muhammad Sultan","Rizvan Saifi","Saheb Ali","Saiyyad Afjal","Waheem Hayat Khan"]],
-["Dad Al Arab CC",["Abbas Khan","Ali Akbar Khan","ASIF KHAN","Faheem Younus","Farhad","Fayyaz Khan","Ghafar Ali","Javed Khan","M Shahzad","M Saleem Khan","M. Adeel Bhatti","Maqsood Dad","Muhammad Shoaib","Nouman Dad","Riaz Khan","Samar Greenstar","Shah Zar Khan","Suleman Khan","Syed Furqan","Syed Raza Abbas","M Yasin Boota","M Mughaira Khan"]],
+["Dad Global",["Abbas Khan","Ali Akbar Khan","ASIF KHAN","Faheem Younus","Farhad","Fayyaz Khan","Ghafar Ali","Javed Khan","M Shahzad","M Saleem Khan","M. Adeel Bhatti","Maqsood Dad","Muhammad Shoaib","Nouman Dad","Riaz Khan","Samar Greenstar","Shah Zar Khan","Suleman Khan","Syed Furqan","Syed Raza Abbas","M Yasin Boota","M Mughaira Khan"]],
 ["Eagle Stars",["Ajab Khan","Alman Shah","Asim Shar","Haris Aftab","Haseeb Ahmad","Khizar Ur Rahman","M Usman Ghani","M. Umair Ahmad","Mohsin Abbas","Mohsin Shafique","MOUHAMMAD SIDDIQUE","MUHAMMAD AKRAM MUHAMMAD HANIF","Obaid Ullah Shafiq","Qasim Ali","Sajid Baloch","saqib ali","Shakeel Nawaz Muhammad Nawaz","Syed Hassan Syed Hassan S. Hussain","TAHIR ABBAS","Zeeshan Ali Khan"]],
 ["KPK Star",["Abid Kpk","Akhtar Munir","Ali Said","Aziz Ullah","Dawood Kpkstr","Faruk KPK Star","Fayaz Kpkstr","Hamid Kpkstr","Javeed Kpkstr","M Aminul","Md Alaudin","Muhammad Hussain","Muhsin Khan","Mustafa Kpkstr","Najib KPK Star","Sami Khan","Sheikh Md Faisal","Umar KPK Star","Usman Kpkstr","Zarshad Kpkstr"]],
 ["Kpk Zalmi CC",["Abdullah Sher Bahadur","Ali Rahman","Amir Shirazi","Amjad Nabi","Asad Ali Khan Musafar Khan","Asghar Ali Khan","Kashif Zalmi","Lal Wahid","Majeed Ullah","Mazhar Ali","Muhammad Adil Muslim Khan","Mujahid Dost Khan","Naseer Babar","Rashid Zalmi","SADAQAT SHAH","Saeed Anwar","Salman Khan","Shahid Khan","Tajullah Zalmi","Waqas Kpk Xi"]],
@@ -2078,43 +2080,35 @@ function seedTeams(){
   saveDB();
 }
 
-/* ---- 1st Afzal Ghani group-stage fixtures (26 named matches; knockouts excluded until qualifiers known) ---- */
-const FX_NAME_MAP={'Nokia CC':'Nokia CC','Sialkot Stallions':'Sialkot Stallions CC','Dad Al Arab':'Dad Al Arab CC','Friends CC':'Friends CC','United CC':'United Cricket Club','Islamabad United':'Islamabad United CC','AQS Pepsi':'Aqs Pepsi CC','Youngstar':'Youngstar','KPK Zalmi':'Kpk Zalmi CC','KPK Star':'KPK Star','Eagle Stars':'Eagle Stars','Hawks CC':'Hawks Cricket Club','Aseer Kings':'Aseer Kings','Shaheen XI':'Shaheen XI CC'};
+/* ---- Premier T20 Cup 2026 group-stage fixtures (26 named matches; knockouts excluded until qualifiers known) ---- */
+const FX_NAME_MAP={'AQS Pepsi':'Aqs Pepsi CC','Friends CC':'Friends CC','United CC':'United Cricket Club','Khamis Falcon':'Khamis Falcon','Islamabad United':'Islamabad United CC','Nokia CC':'Nokia CC','KPK Zalmi':'Kpk Zalmi CC','Hawks CC':'Hawks Cricket Club','Eagle Stars':'Eagle Stars','Dad Global':'Dad Global','Stallion Stars':'Stallion Stars','Star Khamis':'Star Khamis','Aseer Kings':'Aseer Kings','Shaheen XI':'Shaheen XI CC'};
 const SCHEDULE=[
-[1,'Match Day 1','2026-08-21','ACL','7:30 AM','C','Nokia CC','Sialkot Stallions'],
-[2,'Match Day 1','2026-08-21','USG','7:30 AM','A','Dad Al Arab','Friends CC'],
-[3,'Match Day 1','2026-08-21','ACL','1:30 PM','A','United CC','Islamabad United'],
-[4,'Match Day 1','2026-08-21','USG','1:30 PM','B','AQS Pepsi','Youngstar'],
-[5,'Match Day 2','2026-08-28','ACL','7:30 AM','B','AQS Pepsi','KPK Zalmi'],
-[6,'Match Day 2','2026-08-28','USG','7:30 AM','B','KPK Star','Eagle Stars'],
-[7,'Match Day 2','2026-08-28','ACL','1:30 PM','A','Dad Al Arab','United CC'],
-[8,'Match Day 2','2026-08-28','USG','1:30 PM','C','Hawks CC','Aseer Kings'],
-[9,'Match Day 3','2026-09-04','ACL','7:30 AM','A','Friends CC','Islamabad United'],
-[10,'Match Day 3','2026-09-04','USG','7:30 AM','C','Nokia CC','Shaheen XI'],
-[11,'Match Day 3','2026-09-04','ACL','1:30 PM','C','Sialkot Stallions','Hawks CC'],
-[12,'Match Day 3','2026-09-04','USG','1:30 PM','B','Youngstar','KPK Star'],
-[13,'Match Day 4','2026-09-11','ACL','7:30 AM','A','Dad Al Arab','Islamabad United'],
-[14,'Match Day 4','2026-09-11','USG','7:30 AM','B','Eagle Stars','KPK Zalmi'],
-[15,'Match Day 4','2026-09-11','ACL','1:30 PM','C','Aseer Kings','Shaheen XI'],
-[16,'Match Day 4','2026-09-11','USG','1:30 PM','C','Nokia CC','Hawks CC'],
-[17,'Match Day 5','2026-09-18','ACL','7:30 AM','A','Friends CC','United CC'],
-[18,'Match Day 5','2026-09-18','USG','7:30 AM','B','AQS Pepsi','KPK Star'],
-[19,'Match Day 5','2026-09-18','ACL','1:30 PM','B','Youngstar','Eagle Stars'],
-[20,'Match Day 5','2026-09-18','USG','1:30 PM','C','Sialkot Stallions','Shaheen XI'],
-[21,'Match Day 6','2026-09-25','ACL','7:30 AM','B','AQS Pepsi','Eagle Stars'],
-[22,'Match Day 6','2026-09-25','USG','7:30 AM','B','KPK Star','KPK Zalmi'],
-[23,'Match Day 6','2026-09-25','ACL','1:30 PM','C','Hawks CC','Shaheen XI'],
-[24,'Match Day 6','2026-09-25','USG','1:30 PM','C','Sialkot Stallions','Aseer Kings'],
-[25,'Match Day 7','2026-10-02','USG','1:30 PM','B','Youngstar','KPK Zalmi'],
-[26,'Match Day 7','2026-10-02','USG','1:30 PM','C','Nokia CC','Aseer Kings'],
-// Quarterfinals — [no, day, iso, ground, time, group, team1, team2, umpiresClub, supervisor]
-[27,'Quarterfinal','2026-10-09','USG','7:30 AM','QF','Islamabad United CC','Aqs Pepsi CC','Youngstar','Muhammad Afzal'],
-[28,'Quarterfinal','2026-10-09','ACL','7:30 AM','QF','Eagle Stars','Aseer Kings','United Cricket Club','Malik Muhammad Riaz'],
-[29,'Quarterfinal','2026-10-09','USG','1:30 PM','QF','Nokia CC','Kpk Zalmi CC','Sialkot Stallions CC','Tariq Jutt'],
-[30,'Quarterfinal','2026-10-09','ACL','1:30 PM','QF','Hawks Cricket Club','Friends CC','Shaheen XI CC','Muhammad Riaz Chaudhry'],
-// Semifinals — [no, day, iso, ground, time, group, team1, team2, umpiresClub, supervisor]
-[31,'Semifinal','','','','SF','Hawks Cricket Club','Aqs Pepsi CC','',''],
-[32,'Semifinal','','','','SF','Nokia CC','Eagle Stars','','']
+[1,'Week 1','2026-11-06','USG','7:30 AM','C','AQS Pepsi','Friends CC','Aseer Kings','Taiyyab Malik'],
+[2,'Week 1','2026-11-06','USG','1:15 PM','A','United CC','Khamis Falcon','Stallion Stars','Tariq Jutt'],
+[3,'Week 2','2026-11-13','USG','7:30 AM','C','Friends CC','Islamabad United','Star Khamis','Ali Butt'],
+[4,'Week 2','2026-11-13','ACL','7:30 AM','B','Nokia CC','KPK Zalmi','Shaheen XI','Ch Riaz'],
+[5,'Week 2','2026-11-13','USG','1:15 PM','A','Hawks CC','Eagle Stars','Aseer Kings','Imtiaz Q'],
+[6,'Week 2','2026-11-13','ACL','1:15 PM','C','AQS Pepsi','Dad Global','Khamis Falcon','Malik Riaz'],
+[7,'Week 3','2026-11-20','USG','7:30 AM','A','Stallion Stars','Eagle Stars','KPK Zalmi','Asghar Khan'],
+[8,'Week 3','2026-11-20','ACL','7:30 AM','B','Nokia CC','Star Khamis','Dad Global','Tariq Jutt'],
+[9,'Week 3','2026-11-20','USG','1:15 PM','A','Hawks CC','United CC','Islamabad United','Rashid Mahmood'],
+[10,'Week 3','2026-11-20','ACL','1:15 PM','C','AQS Pepsi','Shaheen XI','Khamis Falcon','Taiyab Malik'],
+[11,'Week 4','2026-11-27','USG','7:30 AM','A','Stallion Stars','Hawks CC','Star Khamis','Ali Butt'],
+[12,'Week 4','2026-11-27','ACL','7:30 AM','C','Shaheen XI','Friends CC','Nokia CC','Muhammad Afzal'],
+[13,'Week 4','2026-11-27','USG','1:15 PM','B','Aseer Kings','KPK Zalmi','Eagle Stars','M Haseeb'],
+[14,'Week 4','2026-11-27','ACL','1:15 PM','C','Dad Global','Islamabad United','United CC','Malik Riaz'],
+[15,'Week 5','2026-12-04','USG','7:30 AM','B','Nokia CC','Aseer Kings','AQS Pepsi','Khawar'],
+[16,'Week 5','2026-12-04','ACL','7:30 AM','A','Eagle Stars','United CC','Friends CC','Ali Butt'],
+[17,'Week 5','2026-12-04','USG','1:15 PM','A','Hawks CC','Khamis Falcon','KPK Zalmi','Asghar Khan'],
+[18,'Week 5','2026-12-04','ACL','1:15 PM','C','Shaheen XI','Dad Global','Stallion Stars','Ch Riaz'],
+[19,'Week 6','2026-12-11','USG','7:30 AM','A','Stallion Stars','Khamis Falcon','Shaheen XI','Imtiaz Q'],
+[20,'Week 6','2026-12-11','ACL','7:30 AM','C','AQS Pepsi','Islamabad United','Hawks CC','Muhammad Afzal'],
+[21,'Week 6','2026-12-11','USG','1:15 PM','C','Dad Global','Friends CC','United CC','Taiyyab Malik'],
+[22,'Week 6','2026-12-11','ACL','1:15 PM','B','KPK Zalmi','Star Khamis','Eagle Stars','M Haseeb'],
+[23,'Week 7','2026-12-18','USG','7:30 AM','A','Stallion Stars','United CC','Nokia CC','Asghar Khan'],
+[24,'Week 7','2026-12-18','ACL','7:30 AM','A','Eagle Stars','Khamis Falcon','AQS Pepsi','M Irfan'],
+[25,'Week 7','2026-12-18','USG','1:15 PM','B','Aseer Kings','Star Khamis','Friends CC','Malik Riaz'],
+[26,'Week 7','2026-12-18','ACL','1:15 PM','C','Shaheen XI','Islamabad United','Hawks CC','Ali Butt']
 ];
 function seedFixtures(){
   if(db.fixtures.length)return;
